@@ -87,6 +87,15 @@ local function matchadd()
 end
 
 local function refresh()
+  -- Skip floating windows (LSP previews, etc.)
+  local win = vim.api.nvim_get_current_win()
+  local win_config = vim.api.nvim_win_get_config(win)
+
+  if win_config.relative ~= '' then
+    matchdelete()
+    return
+  end
+
   -- Force clean of highlight groups
   matchdelete()
 
